@@ -14,7 +14,7 @@ set -euo pipefail
 E=$'\033'
 gold="${E}[1;38;2;232;181;58m"; teal="${E}[1;38;2;45;212;191m"; sky="${E}[38;2;56;189;248m"
 lime="${E}[38;2;163;230;53m"; cyan="${E}[38;2;34;211;238m"; amber="${E}[38;2;245;158;11m"
-violet="${E}[38;2;167;139;250m"; slate="${E}[38;2;148;163;184m"; red="${E}[1;38;2;248;113;113m"; off="${E}[0m"
+violet="${E}[38;2;112;104;245m"; slate="${E}[38;2;148;163;184m"; red="${E}[1;38;2;239;68;38m"; off="${E}[0m"
 STATE="${RUNNER_TEMP:-/tmp}/pour-action.tsv"
 
 group() { echo "::group::$*"; }
@@ -78,8 +78,9 @@ case "${1:-}" in
     kind=$1; list=${2:-}
     [ -n "$list" ] || exit 0
     group "📦 pour install ${kind/cask/--cask }$list"
+    # ${flag[@]+…}: the bash 3.2 on Macs calls an empty array unbound under set -u
     flag=(); [ "$kind" = cask ] && flag=(--cask)
-    for p in $list; do timed "$kind" "$p" -- pour install "${flag[@]}" "$p"; done
+    for p in $list; do timed "$kind" "$p" -- pour install ${flag[@]+"${flag[@]}"} "$p"; done
     endgroup ;;
   bundle)
     group "📋 pour bundle install --file $2"
